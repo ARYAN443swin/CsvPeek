@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CsvPeek.App/CsvPeek.App.csproj" />
+  <Project Path="CsvPeek.Core/CsvPeek.Core.csproj" />
+  <Project Path="CsvPeek.Reporting/CsvPeek.Reporting.csproj" />
+</Solution>

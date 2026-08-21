@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package Name="CsvPeek"
+           Manufacturer="Aryan Zahir"
+           Version="1.0.0"
+           UpgradeCode="4f293ade-acc7-455d-a208-f718ebfcce31"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="CsvPeek — CSV dataset profiler"
+                        Manufacturer="Aryan Zahir" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="publish\CsvPeek.App.exe" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/ARYAN443swin/CsvPeek" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ARYAN443swin/CsvPeek" />
+
+    <Feature Id="MainFeature" Title="CsvPeek Application" Level="1">
+      <ComponentGroupRef Id="AppComponents" />
+      <ComponentGroupRef Id="ShortcutComponents" />
+    </Feature>
+
+  </Package>
+
+  <!-- ============ Directory layout ============ -->
+  <Fragment>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="CsvPeek" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppShortcutDir" Name="CsvPeek" />
+    </StandardDirectory>
+  </Fragment>
+
+  <!-- ============ Application files and dependencies ============ -->
+  <Fragment>
+    <ComponentGroup Id="AppComponents" Directory="INSTALLFOLDER">
+
+      <!-- Main executable -->
+      <Component Id="cmpMainExe">
+        <File Id="filCsvPeekExe" Source="publish\CsvPeek.App.exe" KeyPath="yes" />
+      </Component>
+
+      <!-- Application assembly -->
+      <Component Id="cmpAppDll">
+        <File Source="publish\CsvPeek.App.dll" KeyPath="yes" />
+      </Component>
+
+      <!-- First-party dependency: CSV parsing and column profiling -->
+      <Component Id="cmpCoreDll">
+        <File Source="publish\CsvPeek.Core.dll" KeyPath="yes" />
+      </Component>
+
+      <!-- First-party dependency: report generation -->
+      <Component Id="cmpReportingDll">
+        <File Source="publish\CsvPeek.Reporting.dll" KeyPath="yes" />
+      </Component>
+
+      <!-- Third-party dependency: CsvHelper -->
+      <Component Id="cmpCsvHelperDll">
+        <File Source="publish\CsvHelper.dll" KeyPath="yes" />
+      </Component>
+
+      <!-- Runtime configuration -->
+      <Component Id="cmpRuntimeConfig">
+        <File Source="publish\CsvPeek.App.runtimeconfig.json" KeyPath="yes" />
+      </Component>
+      <Component Id="cmpDepsJson">
+        <File Source="publish\CsvPeek.App.deps.json" KeyPath="yes" />
+      </Component>
+
+    </ComponentGroup>
+  </Fragment>
+
+  <!-- ============ Start Menu shortcut ============ -->
+  <Fragment>
+    <ComponentGroup Id="ShortcutComponents" Directory="AppShortcutDir">
+      <Component Id="cmpAppShortcut">
+        <Shortcut Id="StartMenuShortcut"
+                  Name="CsvPeek"
+                  Description="Profile and summarise CSV datasets"
+                  Target="[INSTALLFOLDER]CsvPeek.App.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RemoveAppShortcutDir" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\AryanZahir\CsvPeek"
+                       Name="installed"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+
+</Wix>

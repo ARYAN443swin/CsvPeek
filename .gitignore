@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+publish-sc/
+*.msi
+*.wixpdb
+*.cab
+*.log
+.vs/
